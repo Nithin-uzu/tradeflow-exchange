@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Matching engine lives in src/lib/engine (pure TS, no React); UI must only mutate market state through Exchange.submit/cancel so every change is an event.
+- Only the event log is persisted (localStorage key tradeflow:v1:events); state is rebuilt by Exchange.replay on load, keeping replay the single source of truth.
+- Engine prices are integer cents; convert only at the UI boundary (src/lib/market.ts) to avoid float drift.
+- Engine IDs/timestamps come from counters and event ts, never Math.random/Date inside the engine, so replay is deterministic.
